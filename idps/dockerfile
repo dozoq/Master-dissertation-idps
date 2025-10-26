@@ -1,0 +1,11 @@
+FROM mitmproxy/mitmproxy:latest
+
+RUN pip install scikit-learn pandas
+
+COPY entrypoint.sh /entrypoint.sh
+COPY script.py /script.py
+COPY Data /Data
+
+RUN chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
